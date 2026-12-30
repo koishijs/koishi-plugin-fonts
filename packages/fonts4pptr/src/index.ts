@@ -94,7 +94,10 @@ class Fonts4Pptr extends Service {
               await options.beforeGotoPage(page)
             }
             if (options.url) {
-              await page.goto(pathToFileURL(options.url).href, options.gotoOptions)
+              const url = /^(?:file|https?):\/\//i.test(options.url)
+                ? options.url
+                : pathToFileURL(options.url).href
+              await page.goto(url, options.gotoOptions)
             }
             if (options.content) {
               await page.setContent(options.content)
